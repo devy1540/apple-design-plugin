@@ -1,0 +1,10 @@
+{
+  "name": "apple-design-local",
+  "interface": {"displayName": "apple-design-plugin"},
+  "plugins": [{
+    "name": "apple-design-plugin",
+    "source": {"source": "local", "path": "./plugins/apple-design-plugin"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Design"
+  }]
+}

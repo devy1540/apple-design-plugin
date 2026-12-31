@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>apple-design-plugin · 가이드 탐색</title>
+<style>
+/*TOKENS*/
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--body:light-dark(#f6f6f8,#101012);--fg:light-dark(#18181c,#f7f7fc);--sub:light-dark(#64646d,#b4b4be);--paper:light-dark(white,#1e1e22);--sep:light-dark(#e7e7eb,#37373d);--link:light-dark(#005bc5,#91c5ff);--tint:light-dark(#e6f0ff,#173156)}
+body{margin:0;background:var(--body);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all;letter-spacing:-.015em}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--paper);border-bottom:1px solid var(--sep)}
+.wrap{width:min(1120px,92%);margin:auto}
+nav,.flex,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:68px}nav strong{font-size:18px;letter-spacing:-.04em}
+.mark{display:grid;place-items:center;background:linear-gradient(145deg,#0bc8dc,#2663fa 56%,#5130db);border-radius:10px;width:34px;height:34px}
+button,input,select{font:inherit;color:inherit}
+button,select{border:none;border-radius:40px;padding:7px 13px;cursor:pointer;background:var(--body);font-size:14px;font-weight:500}
+button:hover,select:hover{filter:brightness(.93)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,42px);line-height:1.18;letter-spacing:-.055em}
+h2{font-size:20px;letter-spacing:-.04em}h3{font-size:16px}small,.sub{font-size:13px;color:var(--sub);font-weight:400}
+.intro{margin:48px 0 30px;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.intro p{margin-top:12px;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:32px;padding-bottom:60px}
+.find{display:flex;align-items:center;gap:10px;width:min(100%,346px);background:var(--paper);border:1px solid var(--sep);border-radius:14px;padding:0 15px;min-height:48px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:16px}
+.find:focus-within,:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input:focus-visible{outline:none}
+#filters{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 18px}
+#filters button{color:var(--sub);padding:7px 12px}
+#filters [aria-pressed=true]{background:var(--fg);color:var(--paper)}
+.box{background:var(--paper);border:1px solid var(--sep);border-radius:21px;overflow:hidden}
+.bar{padding:15px 22px;border-bottom:1px solid var(--sep);font-size:13px;color:var(--sub)}
+.bar select{padding:5px 10px;font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:22px;margin:0 22px;padding:15px 0}
+.row+.row{border-top:1px solid var(--sep)}
+.row strong{display:block;font-size:16px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.row small{display:block;margin-top:3px}
+.row a{font-size:13px;font-weight:500;padding:10px 0}
+.row .local{color:var(--sub)}
+aside{position:sticky;top:20px;display:grid;gap:16px}
+.card{padding:22px}.card p{margin:6px 0 18px}
+.sample{padding:16px;border-radius:16px;word-break:normal;min-height:222px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.sample .panel{padding:2px 14px}.sample .action{align-self:center}
+.sample.big{font-size:1.36rem}.sample .value-row{align-items:baseline}
+.sample p{margin:0}
+#states{display:flex;gap:3px;background:var(--body);border-radius:10px;padding:3px;margin-bottom:12px}
+#states button{flex:1;border-radius:8px;padding:6px 0;font-size:13px}
+#states [aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0002;font-weight:650}
+.more{margin-top:16px;font-size:14px}
+.shortcuts a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--sep)}
+.shortcuts a:last-child{border:0;padding-bottom:0}
+.shortcuts h3{margin-bottom:6px}
+.badge{color:var(--link);background:var(--tint);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.note{padding:0 6px;line-height:1.65}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:24px}aside{position:static;grid-template-columns:1fr 1fr;align-items:start}.note{grid-column:1/-1}.intro{margin-top:30px}#list{max-height:61vh;overflow:auto}}
+@media(max-width:640px){.intro{margin:24px 0 16px}.intro p{font-size:13px}.find{width:100%}aside{grid-template-columns:1fr}nav{height:58px}nav strong{font-size:16px}.row{margin:0 14px;gap:12px}.row strong{font-size:15px}.row small{font-size:12px}.bar{padding:12px 14px}#filters{gap:2px;margin-bottom:12px}#filters button{padding:7px 9px;font-size:13px}.badge{display:none}#list{max-height:54vh}}
+</style>
+<header><nav class="wrap"><div class="flex"><span class="mark"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10 14 5l10 5-10 5zM4 15l10 5 10-5M4 20l10 5 10-5"/></svg></span><strong>apple-design-plugin</strong><span class="badge">v1.0</span></div><button id="theme">다크 모드</button></nav></header>
+<div class="wrap">
+<div class="intro"><div><h1>디자인 가이드</h1><p>Apple Human Interface Guidelines · SNAPSHOT 수집</p></div>
+<label class="find"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5"/></svg><input id="q" type="search" placeholder="탭바, 글래스, Typography 검색" aria-label="문서 검색"></label></div>
+<main><section aria-label="공식 문서"><div id="filters"></div>
+<div class="box"><div class="bar"><span id="count" aria-live="polite"></span><select aria-label="정렬" id="sort"><option value="group">주제순</option><option value="date">최근 변경순</option><option value="name">영문 이름순</option></select></div>
+<div id="list"></div></div></section>
+<aside><div class="box card"><div class="flex"><h2>컴포넌트 미리보기</h2></div><p class="sub">웹 스타일 · 상태별 예시</p><div id="states"></div>
+<div id="sample" class="sample apple-design-plugin" aria-live="polite"></div>
+<label class="flex more">큰 글자로 확인하기<input id="large" type="checkbox" style="flex:none;width:19px;height:19px"></label></div>
+<div class="box card shortcuts"><h3>바로 보기</h3><a href="SKILL_PATH/references/system.md">디자인 규칙<span>↗</span></a><a href="SKILL_PATH/assets/AppleDesignPlugin.swift">SwiftUI 컴포넌트<span>↗</span></a><a href="SKILL_PATH/assets/apple-design-plugin.css">웹 스타일시트<span>↗</span></a><a href="https://developer.apple.com/design/whats-new/">Apple 디자인 변경 이력<span>↗</span></a></div>
+<small class="note">비공식 도구입니다. 영문 Markdown과 이미지가 포함된 Apple 공식 문서를 각각 열 수 있습니다.</small></aside></main></div>
+<script>
+const hasCache=LOCAL_CACHE
+const pages=/*DATA*/, $=id=>document.getElementById(id)
+const groupNames=['전체',...new Set(pages.map(p=>p[2]))]
+let group='전체'
+function tabs(id,items,current,select){
+  for(const value of items){
+    const button=document.createElement('button')
+    button.textContent=value
+    button.setAttribute('aria-pressed',String(value===current))
+    button.onclick=()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',String(b===button));select(value)}
+    $(id).append(button)
+  }
+}
+const norm=s=>s.toLowerCase().replace(/[\s-]/g,'')
+function draw(){
+  const query=$('q').value.trim().split(/\s+/).map(norm)
+  const rows=pages.filter(p=>(group==='전체'||p[2]===group)&&query.every(t=>norm(p.join(' ')).includes(t)))
+  if($('sort').value==='date')rows.sort((a,b)=>(b[3]||'').localeCompare(a[3]||''))
+  if($('sort').value==='name')rows.sort((a,b)=>a[0].localeCompare(b[0]))
+  $('count').textContent=rows.length+'개 문서 · 전체 '+pages.length+'개'
+  $('list').replaceChildren()
+  if(!rows.length){const p=document.createElement('p');p.className='card';p.textContent='일치하는 문서가 없어요. 검색어나 분류를 바꿔 보세요.';$('list').append(p)}
+  for(const [title,ko,category,date,slug] of rows){
+    const el=document.createElement('div');el.className='row'
+    el.innerHTML='<div><strong></strong><small></small></div><a class="local">로컬 파일</a><a>Apple ↗</a>'
+    el.querySelector('strong').textContent=title
+    el.querySelector('small').textContent=ko+' · '+(date||'변경일 미표기')
+    const [local,web]=el.querySelectorAll('a')
+    web.href='https://developer.apple.com/design/human-interface-guidelines/'+slug
+    local.href=hasCache?'SKILL_PATH/references/hig/'+slug+'.md':web.href+'.md'
+    local.textContent=hasCache?'로컬 파일':'Markdown ↗'
+    local.setAttribute('aria-label',title+' '+local.textContent)
+    web.setAttribute('aria-label',title+' Apple 원문')
+    $('list').append(el)
+  }
+  $('list').scrollTop=0
+}
+tabs('filters',groupNames,group,s=>{group=s;draw()})
+$('q').oninput=draw;$('sort').onchange=draw;draw()
+function setTheme(dark){
+  document.documentElement.style.colorScheme=dark?'dark':'light'
+  $('sample').dataset.theme=dark?'dark':'light'
+  $('theme').textContent=dark?'라이트 모드':'다크 모드'
+}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches)
+$('theme').onclick=()=>setTheme($('sample').dataset.theme==='light')
+function preview(state){
+  const box=$('sample')
+  box.innerHTML=({
+    '기본':'<div class="panel"><div class="value-row"><span>저장한 문서</span><strong>12개</strong></div><div class="value-row"><span>최근 동기화</span><span class="muted">방금 전</span></div></div><button class="action">새로고침</button>',
+    '로딩':'<progress aria-label="동기화 중"></progress><p>문서를 불러오는 중</p>',
+    '비어 있음':'<strong>저장한 문서가 없어요</strong><p class="muted">문서를 저장하면 여기에 표시돼요.</p>',
+    '오류':'<strong>동기화하지 못했어요</strong><p class="muted">연결을 확인한 후 다시 시도해 주세요.</p><button class="action">다시 시도</button>'
+  })[state]
+  const b=box.querySelector('button')
+  if(b)b.onclick=()=>{$('states').children[1].click();timer=setTimeout(()=>$('states').children[0].click(),850)}
+}
+let timer
+tabs('states',['기본','로딩','비어 있음','오류'],'기본',s=>{clearTimeout(timer);preview(s)})
+$('large').onchange=()=>$('sample').classList.toggle('big',$('large').checked)
+preview('기본')
+</script>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>apple-design-plugin · 가이드 탐색</title>
+<style>
+/* Personal web palette. Scoped to the component root, not Apple system color values. */
+.apple-design-plugin {
+  color-scheme: light dark;
+  --ink: light-dark(#1d1d1f, #fafafc);
+  --muted: light-dark(#575960, #b9bac1);
+  --surface: light-dark(#ffffff, #1c1c1e);
+  --canvas: light-dark(#f4f5f7, #101012);
+  --action: light-dark(#005dc7, #83bdff);
+  --on-action: light-dark(#ffffff, #001834);
+  --line: light-dark(#d8d9de, #46464c);
+  --space-s: .5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --corner: 1rem;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  overflow-wrap: anywhere;
+}
+.apple-design-plugin[data-theme="dark"] { color-scheme: dark; }
+.apple-design-plugin[data-theme="light"] { color-scheme: light; }
+.apple-design-plugin .panel { background: var(--surface); padding: var(--space-m); border-radius: var(--corner); }
+.apple-design-plugin .value-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s) var(--space-m); padding-block: .75rem; font-variant-numeric: tabular-nums; }
+.apple-design-plugin .value-row + .value-row { border-top: 1px solid var(--line); }
+.apple-design-plugin .muted { color: var(--muted); }
+.apple-design-plugin .action { font: inherit; font-weight: 600; min-block-size: 2.75rem; padding: .5rem 1.1rem; border-radius: 99rem; border: 1px solid transparent; background: var(--action); color: var(--on-action); cursor: pointer; }
+.apple-design-plugin .action:disabled { color: var(--muted); background: var(--surface); border-color: currentColor; cursor: default; }
+.apple-design-plugin :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+.apple-design-plugin .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); background: var(--surface); padding: var(--space-s); border-radius: 1.75rem; }
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+    .apple-design-plugin .tools { background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(18px); }
+  }
+}
+@media (prefers-contrast: more) {
+  .apple-design-plugin { --muted: var(--ink); --line: var(--ink); }
+}
+@media (forced-colors: active) {
+  .apple-design-plugin .action, .apple-design-plugin .panel { border: 1px solid ButtonText; }
+}
+
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--body:light-dark(#f6f6f8,#101012);--fg:light-dark(#18181c,#f7f7fc);--sub:light-dark(#64646d,#b4b4be);--paper:light-dark(white,#1e1e22);--sep:light-dark(#e7e7eb,#37373d);--link:light-dark(#005bc5,#91c5ff);--tint:light-dark(#e6f0ff,#173156)}
+body{margin:0;background:var(--body);color:var(--fg);font:15px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;word-break:keep-all;letter-spacing:-.015em}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+header{background:var(--paper);border-bottom:1px solid var(--sep)}
+.wrap{width:min(1120px,92%);margin:auto}
+nav,.flex,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:68px}nav strong{font-size:18px;letter-spacing:-.04em}
+.mark{display:grid;place-items:center;background:linear-gradient(145deg,#0bc8dc,#2663fa 56%,#5130db);border-radius:10px;width:34px;height:34px}
+button,input,select{font:inherit;color:inherit}
+button,select{border:none;border-radius:40px;padding:7px 13px;cursor:pointer;background:var(--body);font-size:14px;font-weight:500}
+button:hover,select:hover{filter:brightness(.93)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,42px);line-height:1.18;letter-spacing:-.055em}
+h2{font-size:20px;letter-spacing:-.04em}h3{font-size:16px}small,.sub{font-size:13px;color:var(--sub);font-weight:400}
+.intro{margin:48px 0 30px;display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.intro p{margin-top:12px;color:var(--sub)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:32px;padding-bottom:60px}
+.find{display:flex;align-items:center;gap:10px;width:min(100%,346px);background:var(--paper);border:1px solid var(--sep);border-radius:14px;padding:0 15px;min-height:48px}
+input{flex:1;min-width:0;background:transparent;border:0;outline:none;font-size:16px}
+.find:focus-within,:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+input:focus-visible{outline:none}
+#filters{display:flex;gap:5px;flex-wrap:wrap;margin:0 0 18px}
+#filters button{color:var(--sub);padding:7px 12px}
+#filters [aria-pressed=true]{background:var(--fg);color:var(--paper)}
+.box{background:var(--paper);border:1px solid var(--sep);border-radius:21px;overflow:hidden}
+.bar{padding:15px 22px;border-bottom:1px solid var(--sep);font-size:13px;color:var(--sub)}
+.bar select{padding:5px 10px;font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:22px;margin:0 22px;padding:15px 0}
+.row+.row{border-top:1px solid var(--sep)}
+.row strong{display:block;font-size:16px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.row small{display:block;margin-top:3px}
+.row a{font-size:13px;font-weight:500;padding:10px 0}
+.row .local{color:var(--sub)}
+aside{position:sticky;top:20px;display:grid;gap:16px}
+.card{padding:22px}.card p{margin:6px 0 18px}
+.sample{padding:16px;border-radius:16px;word-break:normal;min-height:222px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.sample .panel{padding:2px 14px}.sample .action{align-self:center}
+.sample.big{font-size:1.36rem}.sample .value-row{align-items:baseline}
+.sample p{margin:0}
+#states{display:flex;gap:3px;background:var(--body);border-radius:10px;padding:3px;margin-bottom:12px}
+#states button{flex:1;border-radius:8px;padding:6px 0;font-size:13px}
+#states [aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #0002;font-weight:650}
+.more{margin-top:16px;font-size:14px}
+.shortcuts a{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--sep)}
+.shortcuts a:last-child{border:0;padding-bottom:0}
+.shortcuts h3{margin-bottom:6px}
+.badge{color:var(--link);background:var(--tint);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.note{padding:0 6px;line-height:1.65}
+@media(max-width:950px){main{grid-template-columns:1fr;gap:24px}aside{position:static;grid-template-columns:1fr 1fr;align-items:start}.note{grid-column:1/-1}.intro{margin-top:30px}#list{max-height:61vh;overflow:auto}}
+@media(max-width:640px){.intro{margin:24px 0 16px}.intro p{font-size:13px}.find{width:100%}aside{grid-template-columns:1fr}nav{height:58px}nav strong{font-size:16px}.row{margin:0 14px;gap:12px}.row strong{font-size:15px}.row small{font-size:12px}.bar{padding:12px 14px}#filters{gap:2px;margin-bottom:12px}#filters button{padding:7px 9px;font-size:13px}.badge{display:none}#list{max-height:54vh}}
+</style>
+<header><nav class="wrap"><div class="flex"><span class="mark"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="white" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10 14 5l10 5-10 5zM4 15l10 5 10-5M4 20l10 5 10-5"/></svg></span><strong>apple-design-plugin</strong><span class="badge">v1.0</span></div><button id="theme">다크 모드</button></nav></header>
+<div class="wrap">
+<div class="intro"><div><h1>디자인 가이드</h1><p>Apple Human Interface Guidelines · 2026-12-31 수집</p></div>
+<label class="find"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5"/></svg><input id="q" type="search" placeholder="탭바, 글래스, Typography 검색" aria-label="문서 검색"></label></div>
+<main><section aria-label="공식 문서"><div id="filters"></div>
+<div class="box"><div class="bar"><span id="count" aria-live="polite"></span><select aria-label="정렬" id="sort"><option value="group">주제순</option><option value="date">최근 변경순</option><option value="name">영문 이름순</option></select></div>
+<div id="list"></div></div></section>
+<aside><div class="box card"><div class="flex"><h2>컴포넌트 미리보기</h2></div><p class="sub">웹 스타일 · 상태별 예시</p><div id="states"></div>
+<div id="sample" class="sample apple-design-plugin" aria-live="polite"></div>
+<label class="flex more">큰 글자로 확인하기<input id="large" type="checkbox" style="flex:none;width:19px;height:19px"></label></div>
+<div class="box card shortcuts"><h3>바로 보기</h3><a href="plugins/apple-design-plugin/skills/apple-design-plugin/references/system.md">디자인 규칙<span>↗</span></a><a href="plugins/apple-design-plugin/skills/apple-design-plugin/assets/AppleDesignPlugin.swift">SwiftUI 컴포넌트<span>↗</span></a><a href="plugins/apple-design-plugin/skills/apple-design-plugin/assets/apple-design-plugin.css">웹 스타일시트<span>↗</span></a><a href="https://developer.apple.com/design/whats-new/">Apple 디자인 변경 이력<span>↗</span></a></div>
+<small class="note">비공식 도구입니다. 영문 Markdown과 이미지가 포함된 Apple 공식 문서를 각각 열 수 있습니다.</small></aside></main></div>
+<script>
+const hasCache=false
+const pages=[["Design principles","디자인 원칙","시작하기","2026-06-08","design-principles"],["Designing for iOS","아이폰 iOS","시작하기",null,"designing-for-ios"],["Designing for iPadOS","아이패드 iPadOS","시작하기",null,"designing-for-ipados"],["Designing for macOS","맥 macOS","시작하기","2026-10-28","designing-for-macos"],["Designing for games","게임 디자인","시작하기","2025-06-09","designing-for-games"],["Designing for iPhone Duo","아이폰 듀오 폴더블","시작하기","2026-09-09","designing-for-iphone-duo"],["Accessibility","접근성 명도 대비 터치 영역","기초","2025-06-09","accessibility"],["App icons","앱 아이콘","기초","2026-10-28","app-icons"],["Branding","브랜딩","기초","2026-09-09","branding"],["Color","색상 컬러","기초","2025-12-16","color"],["Dark Mode","다크 모드","기초","2024-08-06","dark-mode"],["Icons","아이콘","기초","2025-06-09","icons"],["Images","이미지","기초","2025-12-16","images"],["Inclusion","포용성","기초",null,"inclusion"],["Layout","레이아웃 여백 안전 영역","기초","2026-09-09","layout"],["Materials","소재 재질 리퀴드 글래스 유리 투명도 블러 Liquid Glass","기초","2025-09-09","materials"],["Motion","모션 애니메이션","기초","2025-09-09","motion"],["Privacy","개인정보 보호","기초","2023-06-21","privacy"],["Right to left","오른쪽에서 왼쪽 RTL","기초",null,"right-to-left"],["SF Symbols","SF 심볼","기초","2025-07-28","sf-symbols"],["Typography","타이포그래피 글꼴 폰트 글자 크기","기초","2025-12-16","typography"],["Writing","글쓰기 문구","기초","2025-12-16","writing"],["Charting data","데이터 시각화","패턴","2022-09-23","charting-data"],["Collaboration and sharing","협업과 공유","패턴","2023-12-05","collaboration-and-sharing"],["Drag and drop","드래그 앤 드롭","패턴","2023-10-24","drag-and-drop"],["Entering data","데이터 입력","패턴","2023-06-21","entering-data"],["Feedback","피드백","패턴",null,"feedback"],["File management","파일 관리","패턴","2024-06-10","file-management"],["Going full screen","전체 화면","패턴","2025-06-09","going-full-screen"],["Launching","앱 실행","패턴","2024-06-10","launching"],["Live-viewing apps","실시간 시청","패턴",null,"live-viewing-apps"],["Loading","로딩 불러오기","패턴","2025-06-09","loading"],["Managing accounts","계정 관리","패턴",null,"managing-accounts"],["Managing notifications","알림 관리","패턴",null,"managing-notifications"],["Modality","모달 표시","패턴","2023-12-05","modality"],["Multitasking","멀티태스킹","패턴","2025-06-09","multitasking"],["Offering help","도움말","패턴","2023-12-05","offering-help"],["Onboarding","온보딩","패턴","2024-06-10","onboarding"],["Playing audio","오디오 재생","패턴","2023-06-21","playing-audio"],["Playing haptics","햅틱 진동","패턴","2024-05-07","playing-haptics"],["Playing video","동영상 재생","패턴","2023-09-12","playing-video"],["Printing","인쇄","패턴",null,"printing"],["Ratings and reviews","평가 및 리뷰","패턴","2023-09-12","ratings-and-reviews"],["Searching","검색","패턴","2026-06-08","searching"],["Settings","설정","패턴","2024-06-10","settings"],["Undo and redo","실행 취소 및 재실행","패턴",null,"undo-and-redo"],["Charts","차트 그래프","컴포넌트","2022-09-23","charts"],["Image views","이미지 뷰","컴포넌트","2023-06-21","image-views"],["Text views","텍스트 뷰","컴포넌트","2023-06-05","text-views"],["Web views","웹 뷰","컴포넌트",null,"web-views"],["Boxes","상자 박스","컴포넌트",null,"boxes"],["Collections","컬렉션 그리드","컴포넌트",null,"collections"],["Column views","열 보기","컴포넌트",null,"column-views"],["Disclosure controls","펼치기 접기","컴포넌트",null,"disclosure-controls"],["Labels","레이블 라벨","컴포넌트","2023-06-05","labels"],["Lists and tables","목록 리스트 표 테이블","컴포넌트","2023-06-21","lists-and-tables"],["Outline views","개요 보기 트리","컴포넌트",null,"outline-views"],["Split views","분할 뷰","컴포넌트","2025-06-09","split-views"],["Tab views","탭 뷰","컴포넌트","2023-06-05","tab-views"],["Activity views","활동 공유 시트","컴포넌트",null,"activity-views"],["Buttons","버튼","컴포넌트","2025-12-16","buttons"],["Context menus","컨텍스트 메뉴","컴포넌트","2023-12-05","context-menus"],["Dock menus","독 메뉴","컴포넌트",null,"dock-menus"],["Edit menus","편집 메뉴","컴포넌트","2023-06-21","edit-menus"],["Home Screen quick actions","홈 화면 빠른 동작","컴포넌트",null,"home-screen-quick-actions"],["Menus","메뉴","컴포넌트","2026-06-08","menus"],["Pop-up buttons","팝업 버튼","컴포넌트","2023-10-24","pop-up-buttons"],["Pull-down buttons","풀다운 버튼","컴포넌트","2022-09-14","pull-down-buttons"],["The menu bar","메뉴 막대","컴포넌트","2025-06-09","the-menu-bar"],["Toolbars","도구 막대 툴바 리퀴드 글래스","컴포넌트","2025-12-16","toolbars"],["Path controls","경로 컨트롤","컴포넌트",null,"path-controls"],["Search fields","검색 필드","컴포넌트","2026-06-08","search-fields"],["Sidebars","사이드바 탐색","컴포넌트","2026-06-08","sidebars"],["Tab bars","탭 막대 탭바 탐색","컴포넌트","2026-06-08","tab-bars"],["Token fields","토큰 필드","컴포넌트",null,"token-fields"],["Action sheets","액션 시트","컴포넌트",null,"action-sheets"],["Alerts","경고 알림창","컴포넌트","2024-02-02","alerts"],["Page controls","페이지 컨트롤","컴포넌트","2023-06-21","page-controls"],["Panels","패널","컴포넌트",null,"panels"],["Popovers","팝오버","컴포넌트",null,"popovers"],["Scroll views","스크롤 뷰","컴포넌트","2026-06-08","scroll-views"],["Sheets","시트 모달","컴포넌트","2026-03-24","sheets"],["Windows","창 윈도우","컴포넌트","2025-06-09","windows"],["Color wells","색상 선택 상자","컴포넌트",null,"color-wells"],["Combo boxes","콤보 상자","컴포넌트",null,"combo-boxes"],["Image wells","이미지 상자","컴포넌트",null,"image-wells"],["Pickers","선택기 피커","컴포넌트","2023-06-05","pickers"],["Segmented controls","분할 컨트롤 세그먼트","컴포넌트","2023-06-21","segmented-controls"],["Sliders","슬라이더","컴포넌트","2023-06-21","sliders"],["Steppers","스테퍼","컴포넌트",null,"steppers"],["Text fields","텍스트 필드 입력창","컴포넌트","2023-06-05","text-fields"],["Toggles","토글 스위치","컴포넌트","2024-03-29","toggles"],["Virtual keyboards","가상 키보드","컴포넌트","2025-06-09","virtual-keyboards"],["Gauges","게이지","컴포넌트","2022-09-23","gauges"],["Progress indicators","진행 표시기 로딩","컴포넌트","2023-09-12","progress-indicators"],["Rating indicators","평점 표시기","컴포넌트","2022-09-23","rating-indicators"],["App Shortcuts","앱 단축어","컴포넌트","2026-06-08","app-shortcuts"],["Controls","제어 센터 컨트롤","컴포넌트","2024-06-10","controls"],["Live Activities","실시간 현황 라이브 액티비티","컴포넌트","2026-10-13","live-activities"],["Notifications","알림","컴포넌트","2023-10-24","notifications"],["Snippets","스니펫","컴포넌트","2026-06-08","snippets"],["Status bars","상태 막대","컴포넌트",null,"status-bars"],["Widgets","위젯","컴포넌트","2026-10-13","widgets"],["Apple Pencil and Scribble","애플 펜슬 손글씨","입력","2024-05-07","apple-pencil-and-scribble"],["Focus and selection","포커스 초점 선택","입력","2023-10-24","focus-and-selection"],["Game controls","게임 컨트롤","입력","2025-06-09","game-controls"],["Gestures","제스처 터치","입력","2026-10-28","gestures"],["Gyroscope and accelerometer","자이로 가속도계","입력",null,"gyro-and-accelerometer"],["Keyboards","키보드 단축키","입력","2025-06-09","keyboards"],["Pointing devices","포인팅 기기 마우스 트랙패드","입력","2026-10-28","pointing-devices"],["AirPlay","에어플레이","기술","2023-05-02","airplay"],["App Clips","앱 클립","기술","2025-06-09","app-clips"],["Apple In-App Purchase","인앱 구매 결제","기술","2026-09-17","apple-in-app-purchase"],["Apple Pay","애플 페이 결제","기술","2026-06-08","apple-pay"],["Augmented reality","증강 현실","기술",null,"augmented-reality"],["Generative AI","생성형 인공지능 AI","기술","2026-06-08","generative-ai"],["iCloud","아이클라우드","기술","2025-06-09","icloud"],["Machine learning","머신 러닝","기술","2026-06-08","machine-learning"],["Maps","지도","기술","2024-12-18","maps"],["NFC","근거리 통신","기술",null,"nfc"],["Sign in with Apple","애플 로그인","기술","2022-09-14","sign-in-with-apple"],["Siri","시리","기술","2026-06-08","siri"],["VoiceOver","보이스오버 화면 읽기","기술","2025-03-07","voiceover"]], $=id=>document.getElementById(id)
+const groupNames=['전체',...new Set(pages.map(p=>p[2]))]
+let group='전체'
+function tabs(id,items,current,select){
+  for(const value of items){
+    const button=document.createElement('button')
+    button.textContent=value
+    button.setAttribute('aria-pressed',String(value===current))
+    button.onclick=()=>{for(const b of $(id).children)b.setAttribute('aria-pressed',String(b===button));select(value)}
+    $(id).append(button)
+  }
+}
+const norm=s=>s.toLowerCase().replace(/[\s-]/g,'')
+function draw(){
+  const query=$('q').value.trim().split(/\s+/).map(norm)
+  const rows=pages.filter(p=>(group==='전체'||p[2]===group)&&query.every(t=>norm(p.join(' ')).includes(t)))
+  if($('sort').value==='date')rows.sort((a,b)=>(b[3]||'').localeCompare(a[3]||''))
+  if($('sort').value==='name')rows.sort((a,b)=>a[0].localeCompare(b[0]))
+  $('count').textContent=rows.length+'개 문서 · 전체 '+pages.length+'개'
+  $('list').replaceChildren()
+  if(!rows.length){const p=document.createElement('p');p.className='card';p.textContent='일치하는 문서가 없어요. 검색어나 분류를 바꿔 보세요.';$('list').append(p)}
+  for(const [title,ko,category,date,slug] of rows){
+    const el=document.createElement('div');el.className='row'
+    el.innerHTML='<div><strong></strong><small></small></div><a class="local">로컬 파일</a><a>Apple ↗</a>'
+    el.querySelector('strong').textContent=title
+    el.querySelector('small').textContent=ko+' · '+(date||'변경일 미표기')
+    const [local,web]=el.querySelectorAll('a')
+    web.href='https://developer.apple.com/design/human-interface-guidelines/'+slug
+    local.href=hasCache?'plugins/apple-design-plugin/skills/apple-design-plugin/references/hig/'+slug+'.md':web.href+'.md'
+    local.textContent=hasCache?'로컬 파일':'Markdown ↗'
+    local.setAttribute('aria-label',title+' '+local.textContent)
+    web.setAttribute('aria-label',title+' Apple 원문')
+    $('list').append(el)
+  }
+  $('list').scrollTop=0
+}
+tabs('filters',groupNames,group,s=>{group=s;draw()})
+$('q').oninput=draw;$('sort').onchange=draw;draw()
+function setTheme(dark){
+  document.documentElement.style.colorScheme=dark?'dark':'light'
+  $('sample').dataset.theme=dark?'dark':'light'
+  $('theme').textContent=dark?'라이트 모드':'다크 모드'
+}
+setTheme(matchMedia('(prefers-color-scheme: dark)').matches)
+$('theme').onclick=()=>setTheme($('sample').dataset.theme==='light')
+function preview(state){
+  const box=$('sample')
+  box.innerHTML=({
+    '기본':'<div class="panel"><div class="value-row"><span>저장한 문서</span><strong>12개</strong></div><div class="value-row"><span>최근 동기화</span><span class="muted">방금 전</span></div></div><button class="action">새로고침</button>',
+    '로딩':'<progress aria-label="동기화 중"></progress><p>문서를 불러오는 중</p>',
+    '비어 있음':'<strong>저장한 문서가 없어요</strong><p class="muted">문서를 저장하면 여기에 표시돼요.</p>',
+    '오류':'<strong>동기화하지 못했어요</strong><p class="muted">연결을 확인한 후 다시 시도해 주세요.</p><button class="action">다시 시도</button>'
+  })[state]
+  const b=box.querySelector('button')
+  if(b)b.onclick=()=>{$('states').children[1].click();timer=setTimeout(()=>$('states').children[0].click(),850)}
+}
+let timer
+tabs('states',['기본','로딩','비어 있음','오류'],'기본',s=>{clearTimeout(timer);preview(s)})
+$('large').onchange=()=>$('sample').classList.toggle('big',$('large').checked)
+preview('기본')
+</script>
+</html>

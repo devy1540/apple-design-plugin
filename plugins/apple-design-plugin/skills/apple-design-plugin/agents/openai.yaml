@@ -1,0 +1,4 @@
+interface:
+  display_name: "apple-design-plugin"
+  short_description: "iOS·iPadOS·macOS 화면 설계와 Apple HIG 기반 검수"
+  default_prompt: "$apple-design-plugin 현재 화면을 Apple HIG와 프로젝트 디자인 규칙에 맞춰 검토해 줘."

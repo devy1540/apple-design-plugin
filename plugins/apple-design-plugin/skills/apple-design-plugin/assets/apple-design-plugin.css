@@ -1,0 +1,40 @@
+/* Personal web palette. Scoped to the component root, not Apple system color values. */
+.apple-design-plugin {
+  color-scheme: light dark;
+  --ink: light-dark(#1d1d1f, #fafafc);
+  --muted: light-dark(#575960, #b9bac1);
+  --surface: light-dark(#ffffff, #1c1c1e);
+  --canvas: light-dark(#f4f5f7, #101012);
+  --action: light-dark(#005dc7, #83bdff);
+  --on-action: light-dark(#ffffff, #001834);
+  --line: light-dark(#d8d9de, #46464c);
+  --space-s: .5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --corner: 1rem;
+  font: 1rem/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  overflow-wrap: anywhere;
+}
+.apple-design-plugin[data-theme="dark"] { color-scheme: dark; }
+.apple-design-plugin[data-theme="light"] { color-scheme: light; }
+.apple-design-plugin .panel { background: var(--surface); padding: var(--space-m); border-radius: var(--corner); }
+.apple-design-plugin .value-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s) var(--space-m); padding-block: .75rem; font-variant-numeric: tabular-nums; }
+.apple-design-plugin .value-row + .value-row { border-top: 1px solid var(--line); }
+.apple-design-plugin .muted { color: var(--muted); }
+.apple-design-plugin .action { font: inherit; font-weight: 600; min-block-size: 2.75rem; padding: .5rem 1.1rem; border-radius: 99rem; border: 1px solid transparent; background: var(--action); color: var(--on-action); cursor: pointer; }
+.apple-design-plugin .action:disabled { color: var(--muted); background: var(--surface); border-color: currentColor; cursor: default; }
+.apple-design-plugin :focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+.apple-design-plugin .tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s); background: var(--surface); padding: var(--space-s); border-radius: 1.75rem; }
+@supports (backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-contrast: no-preference) {
+    .apple-design-plugin .tools { background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(18px); }
+  }
+}
+@media (prefers-contrast: more) {
+  .apple-design-plugin { --muted: var(--ink); --line: var(--ink); }
+}
+@media (forced-colors: active) {
+  .apple-design-plugin .action, .apple-design-plugin .panel { border: 1px solid ButtonText; }
+}
