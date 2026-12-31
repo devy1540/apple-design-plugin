@@ -15,8 +15,6 @@
 - **카드 배경은 변경을 권장합니다.** 메모 본문은 일반 배경으로 두고, Liquid Glass는 콘텐츠 위에 떠 있는 조작 버튼과 탐색 영역에 사용하세요. [소재 지침](https://developer.apple.com/design/human-interface-guidelines/materials)
 - **삭제 버튼은 터치 영역을 먼저 확인하세요.** 32pt 아이콘을 감싸는 버튼은 더 클 수 있습니다. 아이콘 크기를 바꾸기 전에 실제로 누를 수 있는 영역과 주변 간격을 확인하세요. [접근성 지침](https://developer.apple.com/design/human-interface-guidelines/accessibility)
 
-기본 응답 언어는 한국어이며, 요청에 영어로 답해 달라고 적으면 영어로 검토합니다.
-
 ## 설치 없이 둘러보기
 
 저장소를 복제하고 Mac에서 [index.html](index.html)을 여세요. GitHub에서 링크를 누르면 HTML 소스가 표시됩니다. 로컬 화면에서는 HIG 문서 123개의 목록을 영문 제목이나 한국어 키워드로 검색하고, 다크 모드·큰 글자·로딩·빈 화면·오류 상태를 미리 볼 수 있습니다.

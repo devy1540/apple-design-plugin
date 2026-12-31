@@ -15,8 +15,6 @@ An example response might flag two different things.
 - **Change the card backgrounds.** Use a standard background for the notes. Reserve Liquid Glass for controls and navigation that float above the content. [Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
 - **Check the delete button’s hit area.** A 32 pt icon can sit inside a larger button. Inspect the tappable area and surrounding spacing before resizing the icon. [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
 
-The skill defaults to Korean responses. Ask for English in the prompt to get an English review.
-
 ## Try it without installing
 
 Clone the repository and open [index.html](index.html) locally. GitHub displays the HTML source. The catalog lets you search an index of 123 HIG pages by English title or Korean keyword, switch themes, enlarge text, and preview loading, empty, and error states. The catalog controls are in Korean.
