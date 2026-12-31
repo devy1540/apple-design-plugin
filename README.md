@@ -72,6 +72,6 @@ New topics require a manual check of [Apple’s design updates](https://develope
 
 ## Sources and rights
 
-This independent project draws on the topic selection and review approach of [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill). See the [upstream MIT notice](UPSTREAM-LICENSE.txt).
+This is an independent project unaffiliated with Apple. See the [upstream MIT notice](UPSTREAM-LICENSE.txt).
 
 Apple retains the rights to its HIG documents. The upstream MIT notice does not cover those documents. The optional cache preserves Apple’s Markdown and copyright notices. Git ignores the cache and local preview.

@@ -72,6 +72,6 @@ node plugins/apple-design-plugin/skills/apple-design-plugin/scripts/hig.mjs refr
 
 ## 출처와 권리
 
-Apple과 별개로 만든 개인용 프로젝트입니다. [dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill)의 문서 선별과 검수 방식을 참고했습니다. [원본 프로젝트의 MIT 고지](UPSTREAM-LICENSE.txt)를 함께 제공합니다.
+Apple과 별개로 만든 개인용 프로젝트입니다. [원본 프로젝트의 MIT 고지](UPSTREAM-LICENSE.txt)를 함께 제공합니다.
 
 HIG 문서의 권리는 Apple에 있으며 원본 프로젝트의 MIT 고지는 Apple 문서에 적용되지 않습니다. 내려받은 사본에는 Apple의 영문 Markdown과 저작권 표시가 그대로 유지됩니다. 원문과 로컬 미리보기는 Git 추적 대상에서 제외했습니다.
